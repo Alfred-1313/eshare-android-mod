@@ -1,13 +1,20 @@
 # EShare Android v7.7.727 — Mod
 
+> **Target OS / Platform:** Both APK files currently in this repository are strictly for **Android phones & tablets (Client / Sender app — `com.ecloud.eshare`)**.
+>
+> - **Supported OS:** Android **5.0+** (API 21+), `targetSdk 35` — tested on **Android 16 / HyperOS 3.0** (Xiaomi Pad 6S Pro 12.4)
+> - **NOT for:** Android TV (EShare Server / receiver app), Windows, macOS, or iOS
+>
+> هر دو فایل APK موجود در این ریپازیتوری مخصوص **اندروید (گوشی و تبلت — نسخه کلاینت/فرستنده)** با اندروید ۵.۰ به بالا هستند و برای **تلویزیون (EShare Server)**، **ویندوز**، **مک** یا **آیفون (iOS)** نیستند.
+
 Custom modification of **EShare Android (`com.ecloud.eshare`) v7.7.727** (`versionCode 20260727`, `minSdk 21`, `targetSdk 35`) alongside the original APK, decompiled source tree, and standalone APK align/sign tool for future edits.
 
 ## Releases
 
-| File | Description | Size |
-| --- | --- | --- |
-| `releases/EShare_Android_v7.7.727_original.apk` | Original unmodified APK | 11,926,187 bytes |
-| `releases/EShare_Android_v7.7.727_mod_signed.apk` | Modified APK (aligned, v1+v2+v3 signed with 4096-byte verity padding) | 12,061,441 bytes |
+| File | OS / Platform | Version | Variant | Size |
+| --- | --- | --- | --- | --- |
+| `releases/EShare_Android_v7.7.727_original.apk` | Android 5.0+ (Phone / Tablet — Client) | `v7.7.727` (`20260727`) | Original (Unmodified) | 11,926,187 bytes |
+| `releases/EShare_Android_v7.7.727_mod_signed.apk` | Android 5.0+ (Phone / Tablet — Client) | `v7.7.727` (`20260727`) | Modded (Video List UI, v1+v2+v3 Signed with 4096-byte verity padding) | 12,061,441 bytes |
 
 > **Note on installation:** Because the modded APK is signed with a custom key, uninstall the original `com.ecloud.eshare` before installing `EShare_Android_v7.7.727_mod_signed.apk`.
 
