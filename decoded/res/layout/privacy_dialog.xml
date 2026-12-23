@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:background="@drawable/bg_privacy_dialog" android:layout_width="300.0dip" android:layout_height="300.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="15.0dip" android:textColor="#ff000000" android:id="@id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:text="个人信息保护政策和软件使用许可协议" android:layout_centerHorizontal="true" />
+    <TextView android:textSize="15.0dip" android:textColor="#ff000000" android:autoLink="web" android:id="@id/tv_privacy_start" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginTop="5.0dip" android:text="感谢您信任并使用【HIK-share】" android:layout_below="@id/tv_title" />
+    <TextView android:textSize="15.0dip" android:textColor="#ff000000" android:id="@id/tv_privacy_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:layout_below="@id/tv_privacy_start" />
+    <Button android:id="@id/ib_psd_cancel" android:background="@drawable/bg_privacy_dialog" android:layout_width="80.0dip" android:layout_height="30.0dip" android:layout_marginLeft="30.0dip" android:layout_marginBottom="10.0dip" android:text="退出应用" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true" />
+    <Button android:id="@id/ib_psd_ok" android:background="@drawable/bg_privacy_dialog" android:layout_width="80.0dip" android:layout_height="30.0dip" android:layout_marginRight="30.0dip" android:layout_marginBottom="10.0dip" android:text="同意" android:layout_alignParentRight="true" android:layout_alignParentBottom="true" />
+</RelativeLayout>

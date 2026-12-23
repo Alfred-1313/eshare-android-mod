@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/rl_main_layout" android:background="@color/colorPrimary" android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/rl_main_title" android:layout_width="fill_parent" android:layout_height="40.0dip">
+        <ImageButton android:id="@id/ib_main_full_cast" android:background="@null" android:padding="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_host_fullscreen" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+        <ImageView android:id="@id/iv_main_setting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:src="@drawable/ic_setting_selector" android:layout_centerVertical="true" />
+        <TextView android:textSize="@dimen/text_title" android:textStyle="bold" android:id="@id/tv_main_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/main_title" android:layout_centerInParent="true" style="@style/TVMainTitle" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/vg_main_content" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/rl_main_title" android:animateLayoutChanges="true">
+        <include android:id="@id/vg_main_devices" layout="@layout/activity_main_devices" />
+        <LinearLayout android:orientation="vertical" android:id="@id/vg_main" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <include android:id="@id/vg_main_host" android:visibility="gone" layout="@layout/activity_main_host" />
+            <include android:id="@id/vg_main_items" layout="@layout/activity_main_items" />
+            <include android:id="@id/vg_upmain_items" layout="@layout/activity_main_items" />
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_background">Bakgrunn</string>
+    <string name="update_cancel">Neste gang</string>
+    <string name="update_download_file_failed">Kunne ikke laste ned: %s</string>
+    <string name="update_download_message">Laster…</string>
+    <string name="update_download_title">%s: Last ned pakke</string>
+    <string name="update_info">"Oppdateringsinformasjon: 
+\u0009%s"</string>
+    <string name="update_ok">Oppdater</string>
+    <string name="update_open_file_failed">Kunne ikke åpne pakke!</string>
+    <string name="update_title">Finn en ny versjon</string>
+    <string name="update_version_info" formatted="false">"Versjon: %s
+Størrelse: %s
+Tid: %s"</string>
+</resources>

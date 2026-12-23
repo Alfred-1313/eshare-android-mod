@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/subview_bottom_button" android:background="#ff28282a" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0">
+        <ImageButton android:id="@id/calibrate" android:background="@drawable/eshare_bottom_button_selector" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/icon_calibration_normal" />
+        <LinearLayout android:background="#ff18181a" android:layout_width="2.0px" android:layout_height="fill_parent" android:layout_alignParentRight="true" />
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0">
+        <ImageButton android:id="@id/airmouse_home" android:background="@drawable/eshare_bottom_button_selector" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/icon_button_home_normal" />
+        <LinearLayout android:background="#ff18181a" android:layout_width="2.0px" android:layout_height="fill_parent" android:layout_alignParentRight="true" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/rl_airmouse_back" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0">
+        <ImageButton android:id="@id/airmouse_back" android:background="@drawable/eshare_bottom_button_selector" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/icon_button_back_normal" />
+        <LinearLayout android:background="#ff18181a" android:layout_width="2.0px" android:layout_height="fill_parent" android:layout_alignParentRight="true" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/rl_airmouse_keyboard" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_weight="1.0">
+        <ImageButton android:id="@id/airmouse_keyboard" android:background="@drawable/eshare_bottom_button_selector" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/icon_keyboard_normal" />
+        <LinearLayout android:background="#ff18181a" android:layout_width="2.0px" android:layout_height="fill_parent" android:layout_alignParentRight="true" />
+    </RelativeLayout>
+</LinearLayout>

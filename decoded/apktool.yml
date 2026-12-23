@@ -1,0 +1,20 @@
+version: 2.12.1
+apkFileName: media_1797567873169_3b90c070.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 21
+  targetSdkVersion: 35
+packageInfo:
+  forcedPackageId: 127
+versionInfo:
+  versionCode: 20260727
+  versionName: v7.7.727
+doNotCompress:
+- arsc
+- gif
+- jpg
+- mp3
+- png
+- webp

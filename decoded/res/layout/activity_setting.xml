@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/activity_setting" android:background="?colorPrimary" android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="45.0dip" style="@style/Theme_General_TopMenu">
+        <ImageView android:id="@id/iv_setting_back" android:padding="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:src="@drawable/ic_back_dark_selector" android:layout_centerVertical="true" />
+        <TextView android:textSize="@dimen/text_title" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setting_title" android:layout_centerInParent="true" style="@style/TVSettingTitle" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/vg_setting_name" android:background="?colorPrimary" android:layout_width="fill_parent" android:layout_height="44.0dip">
+        <TextView android:textSize="17.0sp" android:id="@id/tv_setting_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:text="@string/setting_name" android:drawableLeft="@drawable/ic_setting_name" android:drawablePadding="4.0dip" android:layout_centerVertical="true" style="@style/SettingsItemTV" />
+        <ImageView android:textSize="14.0sp" android:textColor="@drawable/color_666666" android:id="@id/iv_name_go" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16.0sp" android:src="@drawable/ic_item_click" android:drawablePadding="10.0dip" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/vg_setting_pen" android:background="?colorPrimary" android:layout_width="fill_parent" android:layout_height="44.0dip">
+        <TextView android:textSize="17.0sp" android:id="@id/tv_setting_pen" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:text="@string/tv_setting_pen" android:drawableLeft="@drawable/share_pen" android:drawablePadding="4.0dip" android:layout_centerVertical="true" style="@style/SettingsItemTV" />
+        <ImageView android:id="@id/iv_pen_share" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16.0sp" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/vg_setting_control" android:background="?colorPrimary" android:layout_width="fill_parent" android:layout_height="44.0dip">
+        <TextView android:textSize="17.0sp" android:id="@id/tv_setting_control" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:text="@string/tv_setting_control" android:drawableLeft="@drawable/touchfeedback_andriod" android:drawablePadding="4.0dip" android:layout_centerVertical="true" style="@style/SettingsItemTV" />
+        <ImageView android:id="@id/iv_android_control" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16.0sp" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/rl_wirte_nfc" android:background="?colorPrimary" android:layout_width="fill_parent" android:layout_height="44.0dip">
+        <TextView android:textSize="17.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:text="@string/nfc_write_test" android:drawableLeft="@drawable/ic_about_nfc" android:drawablePadding="4.0dip" android:layout_centerVertical="true" style="@style/SettingsItemTV" />
+        <TextView android:textSize="14.0sp" android:textColor="@drawable/color_666666" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16.0sp" android:drawableRight="@drawable/ic_item_click" android:drawablePadding="10.0dip" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/vg_setting_about" android:background="?colorPrimary" android:layout_width="fill_parent" android:layout_height="44.0dip">
+        <TextView android:textSize="17.0sp" android:id="@id/tv_setting_about" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:text="@string/setting_about" android:drawableLeft="@drawable/ic_setting_about" android:drawablePadding="4.0dip" android:layout_centerVertical="true" style="@style/SettingsItemTV" />
+        <ImageView android:textSize="14.0sp" android:textColor="@drawable/color_666666" android:id="@id/iv_about_go" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16.0sp" android:src="@drawable/ic_item_click" android:drawablePadding="10.0dip" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+    </RelativeLayout>
+</LinearLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="14.0sp" android:textColor="@color/c_53595F" android:id="@id/tv_item_package_date" android:paddingTop="15.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="35.0dip" android:layout_marginLeft="15.0dip" android:text="@string/app_name" />
+    <RelativeLayout android:id="@id/rl_item_package" android:background="?android:selectableItemBackground" android:layout_width="fill_parent" android:layout_height="65.0dip">
+        <ImageView android:id="@id/iv_item_package_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="27.0dip" android:src="@drawable/ic_file_doc" android:layout_centerVertical="true" />
+        <TextView android:textSize="12.0sp" android:textColor="@drawable/color_theme" android:gravity="center" android:id="@id/tv_item_package_cast" android:background="@drawable/ic_list_cast" android:paddingLeft="8.0dip" android:paddingRight="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15.0dip" android:text="@string/package_cast" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+        <TextView android:textSize="14.0sp" android:textColor="@color/c_53595F" android:id="@id/tv_item_package_name" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" android:layout_marginTop="15.0dip" android:text="@string/app_name" android:singleLine="true" android:layout_toLeftOf="@id/tv_item_package_cast" android:layout_toRightOf="@id/iv_item_package_icon" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/c_C8C7CC" android:id="@id/tv_item_package_size" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="13.0dip" android:layout_marginTop="5.0dip" android:text="@string/app_name" android:layout_toRightOf="@id/iv_item_package_icon" android:layout_below="@id/tv_item_package_name" />
+    </RelativeLayout>
+    <ImageView android:id="@id/iv_item_package_divider" android:paddingLeft="95.0dip" android:layout_width="fill_parent" android:layout_height="1.0dip" android:src="@color/c_C8C7CC" />
+</LinearLayout>

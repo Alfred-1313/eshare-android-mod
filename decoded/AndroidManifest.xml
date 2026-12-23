@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="34" android:compileSdkVersionCodename="14" package="com.ecloud.eshare" platformBuildVersionCode="34" platformBuildVersionName="14">
+    <uses-permission android:name="android.permission.NFC"/>
+    <uses-feature android:name="android.hardware.nfc" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.SYSTEM_OVERLAY_WINDOW "/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+    <uses-permission android:name="android.permission.CAPTURE_VIDEO_OUTPUT"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.DEVICE_POWER"/>
+    <uses-permission android:name="android.permission.CHANGE_CONFIGURATION"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.FLASHLIGHT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <queries>
+        <package android:name="com.huawei.hff"/>
+        <package android:name="com.huawei.hms"/>
+        <package android:name="com.huawei.hwid"/>
+        <package android:name="com.huawei.hwid.tv"/>
+        <package android:name="com.huawei.works"/>
+    </queries>
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:largeHeap="true" android:name="com.ecloud.eshare.CustomApplication" android:networkSecurityConfig="@xml/network_security_config" android:requestLegacyExternalStorage="true" android:supportsRtl="false" android:theme="@style/AppTheme_NoActionBar">
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="false" android:name="com.ecloud.eshare.activity.QRCodeActivity" android:screenOrientation="portrait">
+            <meta-data android:name="android.app.lib_name" android:value=""/>
+        </activity>
+        <activity android:exported="false" android:launchMode="singleTask" android:name="com.ecloud.eshare.activity.HostActivity" android:theme="@style/Dialog"/>
+        <activity android:name="com.ecloud.eshare.activity.ModifyNameActivity" android:screenOrientation="portrait"/>
+        <activity android:launchMode="singleTop" android:name="com.ecloud.eshare.activity.WriteNFCTextActivity" android:screenOrientation="portrait"/>
+        <activity android:name="com.ecloud.eshare.activity.ScanConnectActivity"/>
+        <activity android:name="com.ecloud.eshare.activity.WirelessStorageSettingActivity" android:theme="@style/CustomDialogDim"/>
+        <activity android:name="com.ecloud.eshare.activity.AirMouseActivity" android:screenOrientation="portrait" android:theme="@style/BlackActTheme"/>
+        <activity android:configChanges="keyboardHidden|orientation" android:name="com.ecloud.eshare.activity.KeyboardActivity" android:screenOrientation="portrait" android:theme="@style/BlackActTheme" android:windowSoftInputMode="stateAlwaysVisible|adjustResize"/>
+        <activity android:configChanges="locale|layoutDirection|fontScale" android:name="com.ecloud.eshare.activity.RemoteControlActivity" android:screenOrientation="portrait" android:theme="@style/BlackActTheme" android:windowSoftInputMode="stateHidden"/>
+        <activity android:name="com.ecloud.eshare.activity.AboutActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="mcc|locale|touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize|layoutDirection" android:exported="true" android:launchMode="singleTask" android:name="com.ecloud.eshare.activity.MainActivity" android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.nfc.action.NDEF_DISCOVERED"/>
+                <data android:host="eshare.app" android:scheme="https"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:host="ext" android:pathPrefix="/com.ecloud.eshare:externalType" android:scheme="vnd.android.nfc"/>
+            </intent-filter>
+            <intent-filter>
+                <data android:host="eshare_activity" android:scheme="urlscheme"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="image/*"/>
+                <data android:mimeType="text/*"/>
+                <data android:mimeType="audio/*"/>
+                <data android:mimeType="video/*"/>
+                <data android:mimeType="application/txt"/>
+                <data android:mimeType="application/pdf"/>
+                <data android:mimeType="application/msword"/>
+                <data android:mimeType="application/vnd.ms-powerpoint"/>
+                <data android:mimeType="application/vnd.ms-excel"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+            </intent-filter>
+            <intent-filter android:scheme="http">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:mimeType="image/*"/>
+                <data android:mimeType="video/*"/>
+                <data android:mimeType="audio/*"/>
+                <data android:mimeType="text/*"/>
+                <data android:mimeType="application/txt"/>
+                <data android:mimeType="application/pdf"/>
+                <data android:mimeType="application/msword"/>
+                <data android:mimeType="application/vnd.ms-powerpoint"/>
+                <data android:mimeType="application/vnd.ms-excel"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="keyboardHidden|orientation" android:name="com.ecloud.eshare.activity.ProFileActivity" android:theme="@style/dialogstyle"/>
+        <activity android:configChanges="locale|layoutDirection|fontScale" android:name="com.ecloud.eshare.activity.MediaActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="locale|layoutDirection|fontScale" android:name="com.ecloud.eshare.activity.PlayerActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="locale|layoutDirection|fontScale" android:launchMode="singleTask" android:name="com.ecloud.eshare.activity.PhotoActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="locale|layoutDirection|fontScale" android:launchMode="singleTask" android:name="com.ecloud.eshare.activity.DocumentActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="orientation|screenSize" android:launchMode="singleTask" android:name="com.ecloud.eshare.activity.CameraActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="locale|layoutDirection|fontScale" android:hardwareAccelerated="false" android:launchMode="singleTask" android:name="com.ecloud.eshare.activity.ImageActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme_NoActionBar"/>
+        <activity android:configChanges="locale|layoutDirection|fontScale" android:name="com.ecloud.eshare.activity.SettingActivity" android:screenOrientation="portrait"/>
+        <activity android:configChanges="locale|orientation|screenSize|layoutDirection|fontScale" android:launchMode="singleTask" android:name="com.ecloud.eshare.activity.MirrorNoteActivity" android:theme="@style/AppTheme_FullScreen"/>
+        <activity android:configChanges="locale|orientation|screenSize|layoutDirection|fontScale" android:launchMode="singleTask" android:name="com.ecloud.eshare.activity.MirrorNoteActivityV2" android:screenOrientation="landscape" android:theme="@style/AppTheme_FullScreen"/>
+        <service android:exported="false" android:name="com.ecloud.eshare.service.MediaService"/>
+        <service android:name="com.ecloud.eshare.service.FloatingService"/>
+        <service android:exported="false" android:name="com.ecloud.eshare.util.MsgPassService"/>
+        <receiver android:enabled="true" android:exported="true" android:name="com.ecloud.eshare.LanguageReceiver">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.LOCALE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <provider android:authorities="com.ecloud.eshare.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <meta-data android:name="android.max_aspect" android:value="2.1"/>
+        <meta-data android:name="eshare_app_key" android:value="pSzWg6wdOunurwgTBDpF5d2xgx5owzgZ"/>
+        <activity android:exported="true" android:name="com.eshare.update.UpdateActivity" android:theme="@style/UpdateDialog"/>
+        <activity android:launchMode="singleInstance" android:name="com.eshare.lib.TVMirrorActivity" android:screenOrientation="landscape" android:theme="@style/EShare_ThemeFullScreen"/>
+        <service android:exported="true" android:foregroundServiceType="mediaProjection" android:name="com.eshare.mirror.MirrorScreenCaptureService" android:stopWithTask="true"/>
+        <service android:enabled="true" android:exported="true" android:name="com.eshare.mirror.MirrorAccessibilityService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config"/>
+        </service>
+        <meta-data android:name="huawei_module_scankit_local" android:value="21500301"/>
+        <meta-data android:name="huawei_module_scankit_sdk_version" android:value="scanplus:2.15.0.301"/>
+        <meta-data android:name="com.huawei.hms.client.service.name:scanplus" android:value="scanplus:2.15.0.301"/>
+        <meta-data android:name="com.huawei.hms.min_api_level:scanplus:huawei_module_scankit" android:value="1"/>
+        <meta-data android:name="com.huawei.hms.min_api_level:scanplus:hmscore" android:value="1"/>
+        <activity android:configChanges="navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:launchMode="singleTask" android:name="com.huawei.hms.hmsscankit.ScanKitActivity"/>
+        <provider android:authorities="com.ecloud.eshare.MLInitializerProvider" android:exported="false" android:name="com.huawei.hms.mlsdk.common.provider.MLInitializerProvider"/>
+        <meta-data android:name="networkservice_netdiag" android:value="com.huawei.hms.network.netdiag.NetDiagnosisService"/>
+        <meta-data android:name="com.huawei.hms.min_api_level:null:huawei_module_quic_pro" android:value="-1"/>
+        <meta-data android:name="com.huawei.hms.min_api_level:null:huawei_module_quic" android:value="-1"/>
+        <meta-data android:name="networkservice_config" android:value="com.huawei.hms.network.conf.api.ConfigService"/>
+        <meta-data android:name="networkservice_dns" android:value="com.huawei.hms.network.dns.DNSService"/>
+        <meta-data android:name="com.huawei.hms.client.service.name:network-api" android:value="network-api:8.0.1.316"/>
+        <meta-data android:name="com.huawei.hms.client.service.name:dynamic-api" android:value="dynamic-api:1.0.25.300"/>
+        <meta-data android:name="com.huawei.hms.min_api_level:dynamic-api:huawei_module_dynamicloader" android:value="11"/>
+        <provider android:authorities="com.ecloud.eshare.AGCInitializeProvider" android:exported="false" android:name="com.huawei.agconnect.core.provider.AGConnectInitializeProvider"/>
+        <service android:exported="false" android:name="com.huawei.agconnect.core.ServiceDiscovery"/>
+        <meta-data android:name="networkservice_ai" android:value="com.huawei.hms.network.ai.AIPolicyService"/>
+    </application>
+</manifest>

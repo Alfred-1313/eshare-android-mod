@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:id="@id/rl_item_video_grid" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginTop="5.0dip" android:layout_marginRight="10.0dip" android:layout_marginBottom="5.0dip" app:cardBackgroundColor="@color/colorPrimary" app:cardCornerRadius="8.0dip" app:cardElevation="2.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/rl_item_video_list" android:paddingLeft="8.0dip" android:paddingTop="8.0dip" android:paddingRight="10.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <View android:id="@id/iv_item_video_list_divider" android:background="@color/colorAccent" android:visibility="gone" android:layout_width="4.0dip" android:layout_height="64.0dip" android:layout_marginRight="8.0dip" />
+        <RelativeLayout android:layout_width="112.0dip" android:layout_height="68.0dip">
+            <ImageView android:id="@id/iv_item_video_grid_icon" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_thumb_video" android:scaleType="centerCrop" />
+            <RelativeLayout android:gravity="center_vertical" android:background="@color/c_66000000" android:paddingLeft="4.0dip" android:paddingTop="2.0dip" android:paddingRight="4.0dip" android:paddingBottom="2.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+                <ImageView android:background="@drawable/ic_video_icon_play_grey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentLeft="true" android:layout_centerVertical="true" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/white" android:id="@id/tv_item_video_grid_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+            </RelativeLayout>
+        </RelativeLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_weight="1.0">
+            <TextView android:textSize="14.0sp" android:textColor="@color/c_333333" android:ellipsize="end" android:id="@id/tv_item_video_list_name" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:maxLines="2" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/c_666666" android:ellipsize="end" android:id="@id/tv_item_video_list_duration" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="" android:singleLine="true" />
+        </LinearLayout>
+        <ImageView android:id="@id/iv_item_video_list_icon" android:background="@color/colorAccent" android:padding="3.0dip" android:visibility="gone" android:layout_width="24.0dip" android:layout_height="24.0dip" android:layout_marginLeft="8.0dip" android:src="@drawable/ic_check_white_24dp" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

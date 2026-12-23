@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="fill_parent" style="@style/ThemeDocument"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/rl_doc_toolbar" android:layout_width="fill_parent" android:layout_height="45.0dip">
+        <TextView android:textSize="@dimen/text_title" android:textStyle="bold" android:ellipsize="middle" android:gravity="center" android:id="@id/tv_doc_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/document_title" android:singleLine="true" android:layout_centerVertical="true" style="@style/ThemeDocument_Title" />
+        <ImageView android:id="@id/iv_document_back" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:src="@drawable/ic_back_dark_selector" android:layout_centerVertical="true" />
+        <TextView android:id="@id/tv_enable_http_server" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/size_10dp" android:text="@string/document_storage_title" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/ThemeDocument_Title" />
+    </RelativeLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_document" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/rl_doc_toolbar" />
+    <TextView android:textSize="@dimen/size_16sp" android:textColor="?android:textColorHint" android:gravity="center" android:id="@id/tv_doc_empty" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/document_empty" android:drawableTop="@drawable/ic_empty" android:drawablePadding="@dimen/size_15dp" android:layout_centerInParent="true" />
+</RelativeLayout>

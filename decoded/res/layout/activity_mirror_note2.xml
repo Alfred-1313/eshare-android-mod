@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/eshare_rl_tv_mirror" android:background="#ff000000" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/eshare_iv_tv_mirror" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+    <SurfaceView android:id="@id/eshare_sv_preview" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <com.ecloud.eshare.view.NoteView android:id="@id/paintView" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_right_panel" android:background="@color/c4C_666666" android:layout_width="@dimen/size_50dp" android:layout_height="fill_parent" android:layout_alignParentRight="true" />
+    <com.ecloud.eshare.view.DragImageView android:id="@id/iv_min" android:background="@drawable/icon_arrow_left" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentRight="true" />
+    <ImageButton android:id="@id/btn_remote_main_finish" android:background="@drawable/mirror_close" android:padding="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" />
+    <ImageButton android:id="@id/btn_remote_volume" android:background="@drawable/icon_mirror_volume_down" android:padding="10.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true" />
+</RelativeLayout>

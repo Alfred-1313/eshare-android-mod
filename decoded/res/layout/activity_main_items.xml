@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/rl_main_con_devs" android:background="@color/c_F4F6F6" android:layout_width="fill_parent" android:layout_height="@dimen/size_50dp">
+        <TextView android:id="@id/tv_main_already_con" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/size_16dp" android:text="@string/main_already_con" android:layout_alignParentLeft="true" android:layout_centerVertical="true" style="@style/TVMainAlreadyCon" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="@dimen/size_5dp" android:weightSum="5.0" android:layout_toRightOf="@id/tv_main_already_con">
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="4.2">
+                <TextView android:textSize="@dimen/size_16sp" android:ellipsize="end" android:id="@id/tv_main_con_server_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" style="@style/TVMainDeviceStyle" />
+                <TextView android:textSize="@dimen/size_10sp" android:textColor="@color/c_main_main_con_server_ip" android:id="@id/tv_main_con_server_ip" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="0.8">
+                <ImageButton android:id="@id/tv_main_disconnect" android:background="@drawable/ic_disconnect_selector" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/size_5dp" android:layout_alignParentRight="true" android:layout_centerVertical="true" />
+            </LinearLayout>
+        </LinearLayout>
+    </RelativeLayout>
+    <include android:id="@id/vg_main_functions" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/rl_main_con_devs" layout="@layout/content_main_functions" />
+    <include android:id="@id/vg_main_mirror_manage" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/rl_main_con_devs" layout="@layout/content_mirror_manage" />
+</RelativeLayout>

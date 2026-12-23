@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.eshare.update.SmartScrollView android:id="@id/vg_update_info" android:layout_width="fill_parent" android:layout_height="wrap_content" app:maxHeight="@dimen/update_content_max_height">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/update_content_margin">
+            <TextView android:textSize="@dimen/update_content_text_size" android:textColor="@color/black" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/update_title" android:maxLines="1" />
+            <TextView android:textSize="@dimen/update_content_text_size" android:textColor="@color/darkGray" android:id="@id/tv_update_version_info" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/update_content_padding" android:text="@string/update_version_info" android:lineSpacingMultiplier="1.5" />
+            <TextView android:textSize="@dimen/update_content_text_size" android:textColor="@color/darkGray" android:id="@id/tv_update_info" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/update_content_padding" android:text="@string/update_info" android:lineSpacingMultiplier="1.5" />
+        </LinearLayout>
+    </com.eshare.update.SmartScrollView>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/vg_update_progress" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/update_content_margin">
+        <TextView android:textSize="@dimen/update_content_text_size" android:textColor="@color/darkGray" android:id="@id/tv_update_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ProgressBar android:id="@id/pb_update_progress" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/update_content_margin" style="?android:progressBarStyleHorizontal" />
+    </LinearLayout>
+    <LinearLayout android:gravity="end" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <Button android:id="@id/btn_update_ok" android:text="@string/update_ok" style="@style/UpdateDialogButton" />
+        <Button android:id="@id/btn_update_cancel" android:text="@string/update_cancel" style="@style/UpdateDialogButton" />
+        <Button android:id="@id/btn_update_background" android:visibility="gone" android:text="@string/update_background" style="@style/UpdateDialogButton" />
+    </LinearLayout>
+</LinearLayout>

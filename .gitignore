@@ -1,0 +1,13 @@
+# Never commit signing keys to a public repo
+*.jks
+*.keystore
+*.p12
+
+# Build caches and compiled artifacts
+*.class
+decoded/build/
+/EShare_unsigned.apk
+/EShare_v1.apk
+/EShare_Android_v7.7.727_mod_signed.apk
+/ApkAlignAndV2Sign.java
+/ApkAlignV1V2V3Sign.java

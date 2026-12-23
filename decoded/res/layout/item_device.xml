@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?android:selectableItemBackground" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="16.0sp" android:ellipsize="end" android:id="@id/tv_item_device_name" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/size_10dp" android:layout_marginTop="@dimen/size_6sp" android:text="@string/app_name" android:singleLine="true" style="@style/TVMainDeviceStyle" />
+    <TextView android:textSize="12.0sp" android:textColor="#ffbcbcbc" android:id="@id/tv_item_device_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/size_10dp" android:layout_below="@id/tv_item_device_name" />
+    <ImageView android:id="@id/iv_divid_line" android:background="@color/c_C8C7CC" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="@dimen/size_6sp" />
+</LinearLayout>

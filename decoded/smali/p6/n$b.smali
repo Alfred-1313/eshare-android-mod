@@ -1,0 +1,82 @@
+.class final Lp6/n$b;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lp6/n;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x12
+    name = "b"
+.end annotation
+
+
+# instance fields
+.field final synthetic a:Lp6/n;
+
+
+# direct methods
+.method private constructor <init>(Lp6/n;)V
+    .locals 0
+
+    iput-object p1, p0, Lp6/n$b;->a:Lp6/n;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method synthetic constructor <init>(Lp6/n;Lp6/n$a;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Lp6/n$b;-><init>(Lp6/n;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .locals 2
+
+    iget-object v0, p0, Lp6/n$b;->a:Lp6/n;
+
+    iget-object v0, v0, Lp6/n;->b:Ljava/util/Queue;
+
+    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_0
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lp6/t;
+
+    invoke-virtual {v1}, Lp6/g;->isCancelled()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {v0}, Ljava/util/Iterator;->remove()V
+
+    goto :goto_0
+
+    :cond_1
+    return-void
+.end method

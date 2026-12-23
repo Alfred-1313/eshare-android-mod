@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_background">Latar belakang</string>
+    <string name="update_cancel">Lain waktu</string>
+    <string name="update_download_file_failed">Gagal diunduh: %s</string>
+    <string name="update_download_message">Memuat…</string>
+    <string name="update_download_title">%s: Unduh paket</string>
+    <string name="update_info">"Perbarui informasi: 
+\u0009%s"</string>
+    <string name="update_ok">Perbarui</string>
+    <string name="update_open_file_failed">Paket gagal dibuka!</string>
+    <string name="update_title">Cari versi baru</string>
+    <string name="update_version_info" formatted="false">"Versi: %s
+Ukuran: %s
+Waktu: %s"</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/activity_main" android:background="@color/colorPrimary" android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include android:id="@id/vg_wirte_nfc_top" layout="@layout/toolbar" />
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_nfc_wirte_process" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="100.0dip" android:layout_below="@id/vg_wirte_nfc_top">
+        <ImageView android:id="@id/iv_nfc_write_default" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/nfc_pairing_instruction" />
+        <RelativeLayout android:id="@id/rl_nfc_write_bg" android:background="@drawable/bg_nfc_write_tag_shape" android:visibility="gone" android:layout_width="300.0dip" android:layout_height="227.0dip">
+            <TextView android:textSize="@dimen/size_18sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tv_nfc_wirte_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="21.0dip" android:text="NFC数据写入中…" />
+            <ImageView android:id="@id/iv_nfc_show_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/size_30dp" android:layout_below="@id/tv_nfc_wirte_title" android:layout_centerHorizontal="true" />
+            <RelativeLayout android:id="@id/rl_bottom_write_faild" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="19.0dip" android:layout_alignParentBottom="true">
+                <TextView android:textSize="@dimen/size_16dp" android:gravity="center" android:id="@id/tv_nfc_cancel" android:background="@drawable/bg_nfc_write_cancel_selector" android:layout_width="110.0dip" android:layout_height="40.0dip" android:layout_marginLeft="@dimen/size_28dp" android:text="@string/main_connect_cancel" android:layout_alignParentLeft="true" />
+                <TextView android:textSize="@dimen/size_16dp" android:gravity="center" android:id="@id/tv_nfc_rewrite" android:background="@drawable/bg_nfc_write_ok_selector" android:layout_width="110.0dip" android:layout_height="40.0dip" android:layout_marginRight="@dimen/size_28dp" android:text="@string/tv_nfc_rewrite" android:layout_alignParentRight="true" />
+            </RelativeLayout>
+            <TextView android:textSize="@dimen/size_16dp" android:gravity="center" android:id="@id/tv_nfc_write_success" android:background="@drawable/bg_nfc_write_ok_selector" android:visibility="gone" android:layout_width="110.0dip" android:layout_height="40.0dip" android:layout_marginBottom="19.0dip" android:text="@string/host_assign_ok_btn" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+    </LinearLayout>
+    <TextView android:textSize="@dimen/size_16dp" android:textColor="@color/c_9a9a9a" android:gravity="center_horizontal" android:id="@id/tv_nfc_write_approch" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/size_18sp" android:layout_marginTop="56.0dip" android:layout_marginRight="@dimen/size_18sp" android:text="@string/tv_write_nfc_approach" android:layout_below="@id/ll_nfc_wirte_process" />
+    <TextView android:textSize="@dimen/size_16dp" android:textColor="@color/c_9a9a9a" android:id="@id/tv_nfc_write_tip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/size_18sp" android:layout_marginTop="36.0dip" android:layout_marginRight="@dimen/size_18sp" android:text="@string/tv_nfc_write_tip" android:layout_below="@id/tv_nfc_write_approch" />
+</RelativeLayout>

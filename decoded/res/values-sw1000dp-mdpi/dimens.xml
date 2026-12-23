@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="update_button_margin">12.0dip</dimen>
+    <dimen name="update_button_text_size">18.0sp</dimen>
+    <dimen name="update_content_margin">24.0dip</dimen>
+    <dimen name="update_content_max_height">480.0dip</dimen>
+    <dimen name="update_content_padding">12.0dip</dimen>
+    <dimen name="update_content_text_size">18.0sp</dimen>
+    <dimen name="update_corner_radius">6.0dip</dimen>
+    <dimen name="update_title_text_size">24.0sp</dimen>
+</resources>

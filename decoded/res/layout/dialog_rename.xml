@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="5.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/size_20dp" android:text="@string/setting_rename_message" />
+    <EditText android:id="@id/et_rename" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/size_20dp" android:layout_marginTop="5.0dip" android:hint="@string/setting_rename_hint" android:singleLine="true" android:imeOptions="actionGo" />
+    <TextView android:textColor="@color/colorAccent" android:gravity="center" android:id="@id/tv_dialog_error" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/input_empty" />
+</LinearLayout>

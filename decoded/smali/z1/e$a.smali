@@ -1,0 +1,68 @@
+.class public Lz1/e$a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ly1/o;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lz1/e;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "a"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ly1/o<",
+        "Ljava/net/URL;",
+        "Ljava/io/InputStream;",
+        ">;"
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public b(Ly1/r;)Ly1/n;
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ly1/r;",
+            ")",
+            "Ly1/n<",
+            "Ljava/net/URL;",
+            "Ljava/io/InputStream;",
+            ">;"
+        }
+    .end annotation
+
+    new-instance v0, Lz1/e;
+
+    const-class v1, Ly1/g;
+
+    const-class v2, Ljava/io/InputStream;
+
+    invoke-virtual {p1, v1, v2}, Ly1/r;->d(Ljava/lang/Class;Ljava/lang/Class;)Ly1/n;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Lz1/e;-><init>(Ly1/n;)V
+
+    return-object v0
+.end method

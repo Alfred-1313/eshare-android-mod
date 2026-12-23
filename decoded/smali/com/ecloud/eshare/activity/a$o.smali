@@ -1,0 +1,59 @@
+.class Lcom/ecloud/eshare/activity/a$o;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Landroid/view/View$OnClickListener;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/ecloud/eshare/activity/a;->Z0(I)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic a:Lcom/ecloud/eshare/activity/a;
+
+
+# direct methods
+.method constructor <init>(Lcom/ecloud/eshare/activity/a;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/ecloud/eshare/activity/a$o;->a:Lcom/ecloud/eshare/activity/a;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onClick(Landroid/view/View;)V
+    .locals 1
+
+    iget-object p1, p0, Lcom/ecloud/eshare/activity/a$o;->a:Lcom/ecloud/eshare/activity/a;
+
+    invoke-static {p1}, Lcom/ecloud/eshare/activity/a;->C0(Lcom/ecloud/eshare/activity/a;)Landroid/os/Handler;
+
+    move-result-object p1
+
+    const/16 v0, 0x3eb
+
+    invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
+
+    iget-object p1, p0, Lcom/ecloud/eshare/activity/a$o;->a:Lcom/ecloud/eshare/activity/a;
+
+    invoke-static {p1}, Lcom/ecloud/eshare/activity/a;->u0(Lcom/ecloud/eshare/activity/a;)Lc3/j;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Lc3/j;->u()V
+
+    return-void
+.end method

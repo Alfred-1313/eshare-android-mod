@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_background">خلفية</string>
+    <string name="update_cancel">المرة القادمة</string>
+    <string name="update_download_file_failed">فشل التحميل: %s</string>
+    <string name="update_download_message">جارٍ التحميل…</string>
+    <string name="update_download_title">%s: تنزيل الحزمة</string>
+    <string name="update_info">"معلومات التحديث: 
+\u0009%s"</string>
+    <string name="update_ok">تحديث</string>
+    <string name="update_open_file_failed">فشل فتح الحزمة.</string>
+    <string name="update_title">العثور على إصدار جديد</string>
+    <string name="update_version_info" formatted="false">"الإصدار: %s
+الحجم: %s
+الوقت: %s"</string>
+</resources>
