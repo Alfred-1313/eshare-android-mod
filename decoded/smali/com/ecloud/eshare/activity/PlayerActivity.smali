@@ -69,6 +69,14 @@
 
 .field private l0:I
 
+.field private lastKnownDur:I
+
+.field private lastKnownPos:I
+
+.field private pendingResumePos:I
+
+.field private resumeSeekAttempts:I
+
 .field private m0:J
 
 .field private volatile n0:Z
@@ -1041,6 +1049,40 @@
 
     iput-object v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->i0:Ljava/io/File;
 
+    const/4 v1, 0x0
+
+    iput v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->pendingResumePos:I
+
+    iput v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->resumeSeekAttempts:I
+
+    iput v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownPos:I
+
+    iput v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownDur:I
+
+    iget-boolean v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->h0:Z
+
+    if-eqz v1, :cond_no_resume
+
+    iget-boolean v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->k0:Z
+
+    if-nez v1, :cond_no_resume
+
+    if-eqz v0, :cond_no_resume
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->j0:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lcom/ecloud/eshare/util/VideoResumeHelper;->consumePendingResume(Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v0
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->pendingResumePos:I
+
+    :cond_no_resume
+
     invoke-static {}, Lcom/ecloud/eshare/CustomApplication;->c()Z
 
     move-result v0
@@ -1426,10 +1468,248 @@
     return-void
 .end method
 
+.method private flushSavedPosition()V
+    .locals 3
+
+    iget-boolean v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->h0:Z
+
+    if-eqz v0, :cond_0
+
+    iget v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->pendingResumePos:I
+
+    if-nez v0, :cond_0
+
+    iget v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownPos:I
+
+    const/16 v1, 0xbb8
+
+    if-lt v0, v1, :cond_0
+
+    iget-object v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->i0:Ljava/io/File;
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v1
+
+    iget v2, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownDur:I
+
+    invoke-static {v1, v0, v2}, Lcom/ecloud/eshare/util/VideoResumeHelper;->savePosition(Ljava/lang/String;II)V
+
+    :cond_0
+    return-void
+.end method
+
+.method private handleResumeAndSave(II)V
+    .locals 4
+
+    iget-boolean v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->h0:Z
+
+    if-eqz v0, :cond_ret
+
+    iget-object v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->i0:Ljava/io/File;
+
+    if-nez v0, :cond_has_file
+
+    goto/16 :goto_ret
+
+    :cond_has_file
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, -0x2
+
+    if-ne p1, v1, :cond_not_complete
+
+    invoke-static {v0}, Lcom/ecloud/eshare/util/VideoResumeHelper;->clearPosition(Ljava/lang/String;)V
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->pendingResumePos:I
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->resumeSeekAttempts:I
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownPos:I
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownDur:I
+
+    return-void
+
+    :cond_not_complete
+    if-gez p1, :cond_nonneg_pos
+
+    invoke-direct {p0}, Lcom/ecloud/eshare/activity/PlayerActivity;->flushSavedPosition()V
+
+    return-void
+
+    :cond_nonneg_pos
+    iget v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->pendingResumePos:I
+
+    if-lez v1, :cond_normal_save
+
+    if-gtz p2, :cond_dur_ok
+
+    return-void
+
+    :cond_dur_ok
+    const/16 v2, 0x7d0
+
+    if-le p2, v2, :cond_no_clamp
+
+    sub-int v2, p2, v2
+
+    if-le v1, v2, :cond_no_clamp
+
+    move v1, v2
+
+    :cond_no_clamp
+    if-gez v1, :cond_clamp_ok
+
+    const/4 v1, 0x0
+
+    :cond_clamp_ok
+    iget v2, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->resumeSeekAttempts:I
+
+    if-lez v2, :cond_do_seek
+
+    add-int/lit16 v3, v1, -0xbb8
+
+    if-lt p1, v3, :cond_check_max
+
+    add-int/lit16 v3, v1, 0x3a98
+
+    if-gt p1, v3, :cond_check_max
+
+    const/4 v1, 0x0
+
+    iput v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->pendingResumePos:I
+
+    iput v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->resumeSeekAttempts:I
+
+    iput p1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownPos:I
+
+    iput p2, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownDur:I
+
+    invoke-static {v0, p1, p2}, Lcom/ecloud/eshare/util/VideoResumeHelper;->savePosition(Ljava/lang/String;II)V
+
+    return-void
+
+    :cond_check_max
+    const/4 v3, 0x4
+
+    if-lt v2, v3, :cond_do_seek
+
+    const/4 v1, 0x0
+
+    iput v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->pendingResumePos:I
+
+    iput v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->resumeSeekAttempts:I
+
+    return-void
+
+    :cond_do_seek
+    add-int/lit8 v2, v2, 0x1
+
+    iput v2, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->resumeSeekAttempts:I
+
+    iget-object v2, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->t0:Lc3/n;
+
+    if-eqz v2, :cond_update_ui
+
+    invoke-interface {v2, v1}, Lc3/n;->m(I)Z
+
+    :cond_update_ui
+    iget-object v2, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->g0:Landroid/widget/SeekBar;
+
+    invoke-virtual {v2, v1}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    iget-object v2, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->V:Landroid/widget/TextView;
+
+    int-to-long v0, v1
+
+    invoke-static {v0, v1}, Lb3/b;->d(J)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-direct {p0}, Lcom/ecloud/eshare/activity/PlayerActivity;->w1()V
+
+    return-void
+
+    :cond_normal_save
+    if-lez p1, :cond_ret
+
+    iput p1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownPos:I
+
+    iput p2, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownDur:I
+
+    invoke-static {v0, p1, p2}, Lcom/ecloud/eshare/util/VideoResumeHelper;->savePosition(Ljava/lang/String;II)V
+
+    :cond_ret
+    :goto_ret
+    return-void
+.end method
+
+.method public onManualSeek(I)V
+    .locals 2
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->pendingResumePos:I
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->resumeSeekAttempts:I
+
+    iget-boolean v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->h0:Z
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->i0:Ljava/io/File;
+
+    if-eqz v0, :cond_1
+
+    iput p1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownPos:I
+
+    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v1, 0xbb8
+
+    if-lt p1, v1, :cond_0
+
+    iget v1, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownDur:I
+
+    invoke-static {v0, p1, v1}, Lcom/ecloud/eshare/util/VideoResumeHelper;->savePosition(Ljava/lang/String;II)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {v0}, Lcom/ecloud/eshare/util/VideoResumeHelper;->clearPosition(Ljava/lang/String;)V
+
+    :cond_1
+    :goto_0
+    return-void
+.end method
+
+.method protected onStop()V
+    .locals 0
+
+    invoke-super {p0}, Lcom/ecloud/eshare/activity/a;->onStop()V
+
+    invoke-direct {p0}, Lcom/ecloud/eshare/activity/PlayerActivity;->flushSavedPosition()V
+
+    return-void
+.end method
+
 .method protected onDestroy()V
     .locals 2
 
     invoke-super {p0}, Lcom/ecloud/eshare/activity/a;->onDestroy()V
+
+    invoke-direct {p0}, Lcom/ecloud/eshare/activity/PlayerActivity;->flushSavedPosition()V
 
     iget-object v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->v0:Lcom/ecloud/eshare/service/MediaService;
 
@@ -1502,10 +1782,37 @@
 .end method
 
 .method public p(Lcom/ecloud/eshare/bean/FileItem;)V
-    .locals 1
+    .locals 2
 
     if-eqz p1, :cond_0
 
+    invoke-direct {p0}, Lcom/ecloud/eshare/activity/PlayerActivity;->flushSavedPosition()V
+
+    const/4 v0, 0x0
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->pendingResumePos:I
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->resumeSeekAttempts:I
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownPos:I
+
+    iput v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->lastKnownDur:I
+
+    iget-boolean v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->h0:Z
+
+    if-eqz v0, :cond_not_video
+
+    invoke-virtual {p1}, Lcom/ecloud/eshare/bean/FileItem;->getPathName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Lcom/ecloud/eshare/bean/FileItem;->getTitle()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/ecloud/eshare/util/VideoResumeHelper;->setActiveOriginalPath(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_not_video
     invoke-virtual {p1}, Lcom/ecloud/eshare/bean/FileItem;->getTitle()Ljava/lang/String;
 
     move-result-object v0
@@ -1535,7 +1842,7 @@
 .end method
 
 .method public s(II)V
-    .locals 3
+    .locals 4
 
     iget-boolean v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->o0:Z
 
@@ -1544,6 +1851,8 @@
     return-void
 
     :cond_0
+    move v3, p2
+
     iget-object v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity;->g0:Landroid/widget/SeekBar;
 
     invoke-virtual {v0, p2}, Landroid/widget/ProgressBar;->setMax(I)V
@@ -1571,6 +1880,8 @@
     move-result-object v0
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-direct {p0, p1, v3}, Lcom/ecloud/eshare/activity/PlayerActivity;->handleResumeAndSave(II)V
 
     if-lez p1, :cond_1
 

@@ -44,7 +44,7 @@
 
 # virtual methods
 .method public run()V
-    .locals 2
+    .locals 4
 
     iget-object v0, p0, Lcom/ecloud/eshare/activity/ProFileActivity$g$a;->b:Lcom/ecloud/eshare/activity/ProFileActivity$g;
 
@@ -62,10 +62,31 @@
 
     invoke-interface {v0, v1}, Lc3/n;->z0(Ljava/io/File;)Z
 
-    move-result v0
+    move-result v2
 
-    if-eqz v0, :cond_0
+    if-eqz v2, :cond_0
 
+    invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/ecloud/eshare/activity/ProFileActivity$g$a;->a:Lcom/ecloud/eshare/bean/VideoItem;
+
+    invoke-virtual {v2}, Lcom/ecloud/eshare/bean/FileItem;->getTitle()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v1, v2}, Lcom/ecloud/eshare/util/VideoResumeHelper;->consumePendingResume(Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    const/16 v2, 0xbb8
+
+    if-lt v1, v2, :cond_skip_seek
+
+    invoke-static {v0, v1}, Lcom/ecloud/eshare/util/VideoResumeHelper;->scheduleBackgroundSeek(Lc3/n;I)V
+
+    :cond_skip_seek
     iget-object v0, p0, Lcom/ecloud/eshare/activity/ProFileActivity$g$a;->b:Lcom/ecloud/eshare/activity/ProFileActivity$g;
 
     iget-object v0, v0, Lcom/ecloud/eshare/activity/ProFileActivity$g;->c:Lcom/ecloud/eshare/activity/ProFileActivity;

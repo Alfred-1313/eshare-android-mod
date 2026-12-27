@@ -1157,8 +1157,20 @@
     return-void
 .end method
 
+.method public proceedItemClick(Landroidx/recyclerview/widget/RecyclerView$g;II)V
+    .locals 1
+
+    new-instance v0, Lcom/ecloud/eshare/activity/MediaActivity$e;
+
+    invoke-direct {v0, p0, p2, p1}, Lcom/ecloud/eshare/activity/MediaActivity$e;-><init>(Lcom/ecloud/eshare/activity/MediaActivity;ILandroidx/recyclerview/widget/RecyclerView$g;)V
+
+    invoke-virtual {p0, p3, v0}, Lcom/ecloud/eshare/activity/a;->X0(ILw2/d;)V
+
+    return-void
+.end method
+
 .method public z(Landroidx/recyclerview/widget/RecyclerView$g;I)V
-    .locals 2
+    .locals 3
 
     iget-object v0, p0, Lcom/ecloud/eshare/activity/MediaActivity;->f0:Lc3/j;
 
@@ -1175,15 +1187,36 @@
     return-void
 
     :cond_0
-    iget-object v0, p0, Lcom/ecloud/eshare/activity/MediaActivity;->a0:Lt2/b;
+    iget-object v0, p0, Lcom/ecloud/eshare/activity/MediaActivity;->Z:Lt2/j;
 
     if-ne p1, v0, :cond_1
+
+    invoke-virtual {v0, p2}, Lt2/j;->z(I)Lcom/ecloud/eshare/bean/VideoItem;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    new-instance v1, Lcom/ecloud/eshare/activity/MediaActivity$ResumeProceedRunnable;
+
+    const/4 v2, 0x3
+
+    invoke-direct {v1, p0, p1, p2, v2}, Lcom/ecloud/eshare/activity/MediaActivity$ResumeProceedRunnable;-><init>(Lcom/ecloud/eshare/activity/MediaActivity;Landroidx/recyclerview/widget/RecyclerView$g;II)V
+
+    invoke-static {p0, v0, v1}, Lcom/ecloud/eshare/util/VideoResumeHelper;->showResumeDialogIfNeeded(Landroid/app/Activity;Lcom/ecloud/eshare/bean/VideoItem;Ljava/lang/Runnable;)Z
+
+    return-void
+
+    :cond_1
+    iget-object v0, p0, Lcom/ecloud/eshare/activity/MediaActivity;->a0:Lt2/b;
+
+    if-ne p1, v0, :cond_2
 
     const/4 v0, 0x2
 
     goto :goto_0
 
-    :cond_1
+    :cond_2
     const/4 v0, 0x3
 
     :goto_0

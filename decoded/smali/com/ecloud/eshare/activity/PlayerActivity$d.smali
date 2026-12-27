@@ -47,7 +47,11 @@
 .end method
 
 .method public onStopTrackingTouch(Landroid/widget/SeekBar;)V
-    .locals 1
+    .locals 2
+
+    invoke-virtual {p1}, Landroid/widget/ProgressBar;->getProgress()I
+
+    move-result v1
 
     iget-object v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity$d;->a:Lcom/ecloud/eshare/activity/PlayerActivity;
 
@@ -55,11 +59,11 @@
 
     move-result-object v0
 
-    invoke-virtual {p1}, Landroid/widget/ProgressBar;->getProgress()I
+    invoke-interface {v0, v1}, Lc3/n;->m(I)Z
 
-    move-result p1
+    iget-object v0, p0, Lcom/ecloud/eshare/activity/PlayerActivity$d;->a:Lcom/ecloud/eshare/activity/PlayerActivity;
 
-    invoke-interface {v0, p1}, Lc3/n;->m(I)Z
+    invoke-virtual {v0, v1}, Lcom/ecloud/eshare/activity/PlayerActivity;->onManualSeek(I)V
 
     iget-object p1, p0, Lcom/ecloud/eshare/activity/PlayerActivity$d;->a:Lcom/ecloud/eshare/activity/PlayerActivity;
 

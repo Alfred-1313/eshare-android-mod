@@ -161,7 +161,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-static {p2}, Lcom/ecloud/eshare/util/VideoUiHelper;->formatQuality(Lcom/ecloud/eshare/bean/VideoItem;)Ljava/lang/String;
+    invoke-static {p2}, Lcom/ecloud/eshare/util/VideoUiHelper;->formatSubtitle(Lcom/ecloud/eshare/bean/VideoItem;)Ljava/lang/String;
 
     move-result-object v0
 
